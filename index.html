@@ -5,30 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>For My Forever ❤️</title>
     <link rel="stylesheet" href="style.css">
-        <link href="https://googleapis.com" rel="stylesheet">
-
+    <link href="https://googleapis.com" rel="stylesheet">
 </head>
 <body>
 
     <div id="flower-container"></div>
+
+    <!-- Floating Music Toggle Button -->
+    <button id="musicBtn" class="music-btn hidden" onclick="toggleMusic()">🔊 Music On</button>
 
     <!-- Screen 1: Initial Surprise -->
     <div class="card active" id="screen1">
         <div class="envelope">💌</div>
         <h2>Ek Chhota Sa Surprise...</h2>
         <p>Sirf tumhare liye kuch khaas banaya hai</p>
-        <button class="btn" onclick="goToScreen2()">Click Here ❤️</button>
+        <button class="btn" onclick="startSurprise()">Click Here ❤️</button>
     </div>
 
-    <!-- Screen 2: Couple Name Wallpaper with Photo -->
+    <!-- Screen 2: Couple Name Wallpaper + Photo + Live Timer -->
     <div class="card" id="screen2">
         <div class="photo-frame">
             <img src="palak.jpg.jpg" alt="My Forever">
         </div>
-        <p class="subtitle">Since 18 January 2022 ✨</p>
+        <p class="subtitle">Together Since 18 Jan 2022 ✨</p>
         <h1 class="couple-name">Ankush <span class="heart-beat">❤️</span> Palak</h1>
-        <p class="quote">"Tumhare aane se zindagi ka har din khoobsurat ho gaya..."</p>
-        <button class="btn" onclick="goToScreen3()">Next ➡️</button>
+        
+        <!-- Live Ticking Love Timer -->
+        <div class="timer-box">
+            <div class="time-unit"><span id="days">0</span><small>Days</small></div>
+            <div class="time-unit"><span id="hours">0</span><small>Hrs</small></div>
+            <div class="time-unit"><span id="minutes">0</span><small>Min</small></div>
+            <div class="time-unit"><span id="seconds">0</span><small>Sec</small></div>
+        </div>
+
+        <button class="btn" onclick="goToScreen3()">Read My Letter ➡️</button>
     </div>
 
     <!-- Screen 3: Flower Rain & Rangin Love Letter -->
@@ -37,11 +47,42 @@
         <div class="letter-box">
             <p id="letter-text"></p>
         </div>
-        <button class="btn hidden" id="finalBtn" onclick="goToScreen4()">Tap for a Hug 🤗</button>
+        <button class="btn hidden" id="nextToCardsBtn" onclick="goToScreen4()">3 Special Reasons ✨</button>
     </div>
 
-    <!-- Screen 4: Grand Hug Finale -->
+    <!-- Screen 4: Interactive Flip Cards -->
     <div class="card" id="screen4">
+        <h2 class="letter-title">Why I Love You 💖</h2>
+        <p class="subtitle" style="margin-bottom: 15px;">Har card par tap karo 👇</p>
+        
+        <div class="flip-container">
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-inner">
+                    <div class="flip-front">1️⃣ Tap to Reveal ✨</div>
+                    <div class="flip-back">Tumhari muskurahat mera poora din bana deti hai 😊</div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-inner">
+                    <div class="flip-front">2️⃣ Tap to Reveal 💖</div>
+                    <div class="flip-back">11th se lekar aaj tak, tum mere liye sabse khaas ho 🌟</div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-inner">
+                    <div class="flip-front">3️⃣ Tap to Reveal 🌹</div>
+                    <div class="flip-back">Tum meri wife hi nahi, meri sabse best friend ho 🫂</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn" onclick="goToScreen5()">One Last Surprise 🤗</button>
+    </div>
+
+    <!-- Screen 5: Grand Hug Finale -->
+    <div class="card" id="screen5">
         <div class="big-hug">🤗❤️</div>
         <h1 class="couple-name">Forever Together</h1>
         <p class="hug-msg">

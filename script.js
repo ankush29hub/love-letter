@@ -9,7 +9,81 @@ const coloredSegments = [
     { text: "I Love You So Much, Palak! ❤️🌹", className: "love-highlight" }
 ];
 
-function goToScreen2() {
+// Built-in Soft Romantic Piano Synthesizer (No MP3 needed!)
+let audioCtx = null;
+let musicInterval = null;
+let isMusicPlaying = false;
+
+function playRomanticNote(freq) {
+    if (!audioCtx || !isMusicPlaying) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    
+    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.15);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+    
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 1.85);
+}
+
+function startMusic() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    isMusicPlaying = true;
+    document.getElementById("musicBtn").classList.remove("hidden");
+    
+    // Sweet Romantic Chord Progression (C - Am - F - G)
+    const melody = [523.25, 659.25, 783.99, 659.25, 440.00, 523.25, 659.25, 523.25, 349.23, 440.00, 523.25, 440.00, 392.00, 493.88, 587.33, 493.88];
+    let step = 0;
+    
+    playRomanticNote(melody[step]);
+    musicInterval = setInterval(() => {
+        step = (step + 1) % melody.length;
+        playRomanticNote(melody[step]);
+    }, 650);
+}
+
+function toggleMusic() {
+    const btn = document.getElementById("musicBtn");
+    if (isMusicPlaying) {
+        isMusicPlaying = false;
+        clearInterval(musicInterval);
+        btn.innerText = "🔇 Music Off";
+    } else {
+        startMusic();
+        btn.innerText = "🔊 Music On";
+    }
+}
+
+// Live Love Timer since 18 January 2022
+function updateLoveTimer() {
+    const startDate = new Date("2022-01-18T00:00:00");
+    const now = new Date();
+    const diff = now - startDate;
+    
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / 1000 / 60) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+    
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+}
+
+// Screen Transitions
+function startSurprise() {
+    startMusic();
+    updateLoveTimer();
+    setInterval(updateLoveTimer, 1000);
+    
     document.getElementById("screen1").classList.remove("active");
     document.getElementById("screen2").classList.add("active");
 }
@@ -25,6 +99,11 @@ function goToScreen3() {
 function goToScreen4() {
     document.getElementById("screen3").classList.remove("active");
     document.getElementById("screen4").classList.add("active");
+}
+
+function goToScreen5() {
+    document.getElementById("screen4").classList.remove("active");
+    document.getElementById("screen5").classList.add("active");
     moreLove();
 }
 
@@ -83,6 +162,6 @@ function typeColoredLetter(segIndex, charIndex) {
             typeColoredLetter(segIndex + 1, 0);
         }
     } else {
-        document.getElementById("finalBtn").classList.remove("hidden");
+        document.getElementById("nextToCardsBtn").classList.remove("hidden");
     }
 }

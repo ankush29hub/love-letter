@@ -17,12 +17,27 @@ body {
     padding: 20px;
 }
 
+.music-btn {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 209, 102, 0.5);
+    color: #ffd166;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    z-index: 50;
+}
+
 .card {
     display: none;
     background: rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 182, 193, 0.3);
-    padding: 35px 25px;
+    padding: 30px 22px;
     border-radius: 25px;
     max-width: 460px;
     width: 100%;
@@ -36,20 +51,38 @@ body {
 }
 
 .envelope, .big-hug {
-    font-size: 65px;
-    margin-bottom: 15px;
+    font-size: 60px;
+    margin-bottom: 12px;
     animation: bounce 2s infinite;
+}
+
+/* Glowing Photo Frame */
+.photo-frame {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 12px auto;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(45deg, #ff4d6d, #ffd166, #ff758f);
+    box-shadow: 0 0 25px rgba(255, 117, 143, 0.75);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #1a0612;
 }
 
 .couple-name {
     font-family: 'Great Vibes', cursive;
-    font-size: 3.4rem;
+    font-size: 3.1rem;
     background: linear-gradient(to right, #ff758f, #ffd166, #ff4d6d);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 20px rgba(255, 117, 143, 0.4);
-    margin: 12px 0;
+    margin: 8px 0 14px 0;
 }
 
 .heart-beat {
@@ -58,69 +91,137 @@ body {
     animation: heartbeat 1.2s infinite;
 }
 
+/* Live Timer Styling */
+.timer-box {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.time-unit {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 209, 102, 0.3);
+    border-radius: 12px;
+    padding: 10px 5px;
+}
+
+.time-unit span {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #ffd166;
+}
+
+.time-unit small {
+    font-size: 0.72rem;
+    color: #ffb3c6;
+    text-transform: uppercase;
+}
+
 .subtitle {
-    font-size: 0.9rem;
-    letter-spacing: 2px;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
     color: #ffd166;
     text-transform: uppercase;
 }
 
-.quote, .hug-msg {
+.hug-msg {
     font-style: italic;
     color: #ffe5ec;
-    margin-bottom: 25px;
-    font-size: 0.98rem;
+    margin-bottom: 22px;
+    font-size: 0.95rem;
     line-height: 1.65;
 }
 
 .letter-title {
     font-family: 'Great Vibes', cursive;
-    font-size: 2.6rem;
+    font-size: 2.5rem;
     background: linear-gradient(to right, #ffd166, #ff8fa3);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
 .letter-box {
     background: rgba(0, 0, 0, 0.35);
-    padding: 20px;
+    padding: 18px;
     border-radius: 16px;
-    max-height: 270px;
+    max-height: 250px;
     overflow-y: auto;
-    font-size: 0.98rem;
-    line-height: 1.75;
-    margin-bottom: 20px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 18px;
     text-align: left;
     border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.gold-text {
+/* Flip Cards Styling */
+.flip-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.flip-card {
+    background: transparent;
+    height: 62px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-inner {
+    transform: rotateX(180deg);
+}
+
+.flip-front, .flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+}
+
+.flip-front {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px dashed rgba(255, 209, 102, 0.6);
     color: #ffd166;
     font-weight: 600;
-    text-shadow: 0 0 8px rgba(255, 209, 102, 0.5);
 }
 
-.pink-text {
-    color: #ff8fa3;
-    font-weight: 500;
+.flip-back {
+    background: linear-gradient(45deg, #ff4d6d, #8e1c4a);
+    color: #fff;
+    transform: rotateX(180deg);
+    border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-.aqua-text {
-    color: #80ffdb;
-    font-weight: 500;
-}
-
-.lavender-text {
-    color: #e0aaff;
-    font-weight: 500;
-}
+/* Rangin Text Classes */
+.gold-text { color: #ffd166; font-weight: 600; }
+.pink-text { color: #ff8fa3; font-weight: 500; }
+.aqua-text { color: #80ffdb; font-weight: 500; }
+.lavender-text { color: #e0aaff; font-weight: 500; }
 
 .love-highlight {
     display: inline-block;
     margin-top: 8px;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-weight: 700;
     background: linear-gradient(90deg, #ff4d6d, #ffd166, #ff758f);
     -webkit-background-clip: text;
@@ -132,23 +233,17 @@ body {
     background: linear-gradient(45deg, #ff4d6d, #ff758f);
     color: white;
     border: none;
-    padding: 12px 30px;
-    font-size: 1rem;
+    padding: 12px 28px;
+    font-size: 0.98rem;
     font-weight: 600;
     border-radius: 50px;
     cursor: pointer;
     box-shadow: 0 5px 15px rgba(255, 77, 109, 0.5);
     transition: transform 0.2s;
-    margin-top: 10px;
 }
 
-.btn:hover {
-    transform: scale(1.07);
-}
-
-.hidden {
-    display: none;
-}
+.btn:hover { transform: scale(1.06); }
+.hidden { display: none; }
 
 .flower {
     position: fixed;
@@ -160,42 +255,7 @@ body {
     animation: fall linear forwards;
 }
 
-@keyframes fall {
-    to {
-        transform: translateY(110vh) rotate(360deg);
-    }
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: scale(0.9); }
-    to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.25); }
-}
-
-@keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-}
-/* Romantic Glowing Photo Frame */
-.photo-frame {
-    width: 145px;
-    height: 145px;
-    margin: 0 auto 15px auto;
-    border-radius: 50%;
-    padding: 5px;
-    background: linear-gradient(45deg, #ff4d6d, #ffd166, #ff758f);
-    box-shadow: 0 0 25px rgba(255, 117, 143, 0.75);
-    animation: fadeIn 1s ease;
-}
-
-.photo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 3px solid #1a0612;
-}
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
