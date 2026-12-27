@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Forever ❤️</title>
+    <link rel="stylesheet" href="style.css">
+        <link href="https://googleapis.com" rel="stylesheet">
+
+</head>
+<body>
+
+    <div id="flower-container"></div>
+
+    <!-- Screen 1: Initial Surprise -->
+    <div class="card active" id="screen1">
+        <div class="envelope">💌</div>
+        <h2>Ek Chhota Sa Surprise...</h2>
+        <p>Sirf tumhare liye kuch khaas banaya hai</p>
+        <button class="btn" onclick="goToScreen2()">Click Here ❤️</button>
+    </div>
+
+    <!-- Screen 2: Couple Name Wallpaper -->
+    <div class="card" id="screen2">
+        <p class="subtitle">Since 18 January 2022 ✨</p>
+        <h1 class="couple-name">Ankush <span class="heart-beat">❤️</span> Palak</h1>
+        <p class="quote">"Tumhare aane se zindagi ka har din khoobsurat ho gaya..."</p>
+        <button class="btn" onclick="goToScreen3()">Next ➡️</button>
+    </div>
+
+    <!-- Screen 3: Flower Rain & Rangin Love Letter -->
+    <div class="card" id="screen3">
+        <h2 class="letter-title">Meri Jaan Ke Naam...</h2>
+        <div class="letter-box">
+            <p id="letter-text"></p>
+        </div>
+        <button class="btn hidden" id="finalBtn" onclick="sendHug()">Tap for a Hug 🤗</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
