@@ -22,6 +22,31 @@ function goToScreen3() {
     typeColoredLetter(0, 0);
 }
 
+function goToScreen4() {
+    document.getElementById("screen3").classList.remove("active");
+    document.getElementById("screen4").classList.add("active");
+    moreLove();
+}
+
+function moreLove() {
+    for (let i = 0; i < 25; i++) {
+        setTimeout(createHeartBurst, i * 60);
+    }
+}
+
+function createHeartBurst() {
+    const hearts = ["❤️", "💖", "🫂", "💕", "💗", "💞"];
+    const heart = document.createElement("div");
+    heart.classList.add("flower");
+    heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+    heart.style.fontSize = (Math.random() * 18 + 22) + "px";
+    
+    document.getElementById("flower-container").appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+}
+
 function createFlower() {
     const flowers = ["🌹", "🌸", "🌺", "🌷", "💖", "✨"];
     const flower = document.createElement("div");
@@ -32,10 +57,7 @@ function createFlower() {
     flower.style.fontSize = (Math.random() * 15 + 18) + "px";
     
     document.getElementById("flower-container").appendChild(flower);
-    
-    setTimeout(() => {
-        flower.remove();
-    }, 6000);
+    setTimeout(() => flower.remove(), 6000);
 }
 
 function typeColoredLetter(segIndex, charIndex) {
@@ -63,8 +85,4 @@ function typeColoredLetter(segIndex, charIndex) {
     } else {
         document.getElementById("finalBtn").classList.remove("hidden");
     }
-}
-
-function sendHug() {
-    alert("🤗 Sending a tight virtual hug & endless love to Palak! ❤️");
 }
