@@ -180,3 +180,22 @@ body {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-10px); }
 }
+/* Romantic Glowing Photo Frame */
+.photo-frame {
+    width: 145px;
+    height: 145px;
+    margin: 0 auto 15px auto;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(45deg, #ff4d6d, #ffd166, #ff758f);
+    box-shadow: 0 0 25px rgba(255, 117, 143, 0.75);
+    animation: fadeIn 1s ease;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #1a0612;
+}
