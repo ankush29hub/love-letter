@@ -1,11 +1,6 @@
 const coloredSegments = [
     { text: "18 January 2022...", className: "gold-text" },
     { text: " yeh woh tareekh hai jisne meri poori zindagi badal di. ❤️\n\n", className: "pink-text" },
-    { text: "Ek waqt tha 11th mein jab tum mujhse baat nahi karti thi, aur main chupchap thoda dukhi rehta tha... ", className: "aqua-text" },
-    { text: "tab socha bhi nahi tha ki ek din tum meri zindagi aur meri hamsafar ban jaogi. ✨\n\n", className: "lavender-text" },
-    { text: "Aaj jab tum mere saath ho, toh lagta hai har intezar aur har dua poori ho gayi. ", className: "pink-text" },
-    { text: "Tum sirf meri wife nahi, meri sabse pyaari dost aur meri har khushi ki wajah ho. 💖\n\n", className: "gold-text" },
-    { text: "Hamesha aise hi muskurati rehna. ", className: "aqua-text" },
     { text: "I Love You So Much, Palak! ❤️🌹", className: "love-highlight" }
 ];
 
